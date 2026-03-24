@@ -142,11 +142,11 @@ export async function createOrder(
       order_number: orderNumber,
       customer_id: orderData.customerId,
       status: 'received',
-      subtotal,
+      total_price: subtotal,
       discount: orderData.discount,
-      total,
+      final_price: total,
       customer_request: orderData.customerRequest,
-      created_by: null, // kiosk mode -- no staff user
+      received_by: null
     })
     .select('id, order_number')
     .single()
